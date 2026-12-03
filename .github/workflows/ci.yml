@@ -46,6 +46,8 @@ jobs:
       - name: Prepare .env & SQLite database
         run: |
           cp .env.example .env
+          sed -i 's/^DB_CONNECTION=.*/DB_CONNECTION=sqlite/' .env
+          echo "DB_DATABASE=database/database.sqlite" >> .env
           echo "APP_KEY=base64:$(openssl rand -base64 32)" >> .env
           echo "WORKFLOW_STORE=database" >> .env
           mkdir -p database
