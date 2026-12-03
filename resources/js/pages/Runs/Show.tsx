@@ -29,7 +29,11 @@ interface Props {
 
 export default function Show({ flow, flow_run, run, trigger }: Props) {
     const status = (run?.status ?? 'pending').toLowerCase();
-    const isActive = status === 'running' || status === 'sleeping' || status === 'waiting';
+    const isActive =
+        status === 'pending' ||
+        status === 'running' ||
+        status === 'sleeping' ||
+        status === 'waiting';
 
     useEffect(() => {
         if (!isActive) return;
