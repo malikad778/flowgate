@@ -58,7 +58,7 @@ jobs:
         run: cargo test --lib
 
       - name: Run workflow interpreter tests
-        run: cargo test --test flows_workflow
+        run: cargo test --test flows_workflow -- --test-threads=1
 
       - name: Run HTTP & authorization tests
-        run: cargo test --test flows_http
+        run: cargo test --test flows_http -- --test-threads=1
