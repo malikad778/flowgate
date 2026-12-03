@@ -10,7 +10,7 @@
 
 Flowgate is a lightweight, self-hosted workflow automation and durable execution engine built with [Laravel for Rust](https://laravel.com/rust) (`laravel-rust 0.1.5`), SQLite, and Inertia + React + TypeScript. Define linear workflows with HTTP requests, durable delays, conditional branching, human-in-the-loop approval links, and webhook waits - all backed by a single SQLite database with zero external message brokers or Redis required.
 
-![Flowgate Flow Builder](docs/images/flow-builder.jpg)
+![Flowgate Live Run Inspector](docs/images/run-inspector.jpg)
 
 ## Why Flowgate?
 
@@ -21,7 +21,7 @@ Flowgate is a lightweight, self-hosted workflow automation and durable execution
 - **Signed Webhook Triggers**: Every flow gets a dedicated secret and `POST /api/hooks/{slug}` endpoint verified with constant-time HMAC-SHA256 (`X-Flowgate-Signature: sha256=<hex>`).
 - **Live Run Inspector**: Step-by-step execution timeline, trigger payload viewer, active wait links, and automatic live polling.
 
-![Flowgate Run Inspector](docs/images/run-inspector.jpg)
+![Flowgate Flow Builder](docs/images/flow-builder.jpg)
 
 ## Supported Step Types
 
@@ -54,7 +54,14 @@ cargo run
 cargo run -- queue:work
 ```
 
-Open `http://127.0.0.1:8000/register` to create an account, pick a starter template (`Expense approval`, `Webhook to Slack`, or `Trial follow-up`), publish, and run.
+Open `http://127.0.0.1:8000/register` to create an account, pick a starter template (`Expense approval`, `Webhook to Slack`, or `Trial follow-up`), publish, and trigger it via signed webhook:
+
+```bash
+BODY='{"amount":1500,"requester":"alice@acme.com"}'
+SIG="sha256=$(printf '%s' "$BODY" | openssl dgst -sha256 -hmac '<your-webhook-secret>' | awk '{print $2}')"
+curl -X POST 'http://127.0.0.1:8000/api/hooks/<your-flow-slug>' \
+  -H 'Content-Type: application/json' -H "X-Flowgate-Signature: $SIG" -d "$BODY"
+```
 
 ## Running Tests
 
