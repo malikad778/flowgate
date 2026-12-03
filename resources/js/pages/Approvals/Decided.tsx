@@ -7,7 +7,8 @@ interface Props {
 }
 
 export default function Decided({ node, decision, recorded }: Props) {
-    const isResumed = recorded === 'Resumed';
+    const isResumed =
+        recorded === 'Delivered' || recorded === 'Queued' || recorded === 'Resumed';
     const isApproved = decision === 'approved';
 
     return (
@@ -29,7 +30,7 @@ export default function Decided({ node, decision, recorded }: Props) {
                 <h1 className="text-xl font-semibold text-white">
                     {isResumed
                         ? `Step "${node}" ${decision}`
-                        : recorded === 'AlreadyDecided'
+                        : recorded === 'AlreadyResumed' || recorded === 'AlreadyDecided'
                           ? 'Already decided'
                           : 'Approval link expired or not found'}
                 </h1>
