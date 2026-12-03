@@ -47,11 +47,11 @@ jobs:
         run: |
           cp .env.example .env
           sed -i 's/^DB_CONNECTION=.*/DB_CONNECTION=sqlite/' .env
-          echo "DB_DATABASE=database/database.sqlite" >> .env
+          sed -i 's|^DATABASE_URL=.*|DATABASE_URL=sqlite://storage/app/database.sqlite?mode=rwc|' .env
           echo "APP_KEY=base64:$(openssl rand -base64 32)" >> .env
           echo "WORKFLOW_STORE=database" >> .env
-          mkdir -p database
-          touch database/database.sqlite
+          mkdir -p storage/app
+          touch storage/app/database.sqlite
           cargo run -- migrate
 
       - name: Run unit tests
